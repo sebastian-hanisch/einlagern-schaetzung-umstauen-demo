@@ -144,6 +144,8 @@ for col, rule, label in ((c1, "lowest", "Niedrigster Stapel"), (c2, "tight", f"M
     col.markdown(f"**{label}:** {blockers(bay)} Blocker, **{relocations(bay, settings.height)} Umlagerungen**")
     col.plotly_chart(build_bay(bay, settings.height), width="stretch", key=f"chart_bay_{rule}")
 st.caption("Rot: Blocker (liegen über einem früher abzufahrenden Container), grau-blau: alle übrigen. Jeder Blocker muss beim Abruf mindestens einmal bewegt werden.")
+if relocations(ex["bays"]["full"], settings.height) > relocations(ex["bays"]["lowest"], settings.height):
+    st.caption("In dieser einen Bucht braucht das volle Wissen mehr Umlagerungen als der niedrigste Stapel: Die engste Passung ist eine Regel, die jeden Container sofort festlegt, keine optimale Ablage. Die Messung weiter unten vergleicht Mittel über viele Buchten.")
 
 st.markdown("---")
 
@@ -201,7 +203,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Gauß-Rauschen auf dem Rang** | Der Schätzfehler ist hier unabhängig je Container und gleich groß; echte Schätzfehler sind oft systematisch (zu früh oder zu spät) und hängen an Gruppen. Die Messung gilt für dieses Rauschen. | – |
+| **Gauß-Rauschen auf dem Rang** | Der Schätzfehler ist hier unabhängig je Container und gleich groß; echte Schätzfehler können systematisch sein und an Gruppen hängen. Eine für alle gleiche Verschiebung (alle zu früh oder alle zu spät geschätzt) ändert bei dieser Einlege-Regel nichts, weil sie nur Schätzwerte untereinander vergleicht; Verschiebungen, die nur Gruppen treffen, sind nicht gemessen. | – |
 | **Alle Ankünfte vor allen Abrufen** | Die Container werden erst eingelagert, dann abgerufen. Laufende Ankünfte und Abholungen im Wechsel (wie in der Fall-Demo Stapelplanung) sind nicht abgebildet. | Fall-Demo Stapelplanung |
 | **Abruf nach der Regel „engste Passung“** | Beim Abruf wird nicht optimal umgelagert; nur in den zwei kleinen Zellen wird zusätzlich das exakte Optimum gerechnet (es liegt im Mittel höchstens 0,1 unter der Regel). | Stück 1, 5 bis 9 |
 | **Untergrenze nur bis 10 Container** | Die kleinste Blockerzahl über alle Platzierungen wird durch Aufzählen der Zustände gerechnet und wächst schnell; darüber wird sie nicht gerechnet. | – |
@@ -229,6 +231,7 @@ $$L = \min_P B(P)$$
 
 **Geschlossene Lücke.** Mit $\bar C_{\text{niedrig}}$, $\bar C_{\hat\sigma}$ und $\bar C_0$ den mittleren Kosten von niedrigstem Stapel, Schätzung mit Fehler $\hat\sigma$ und vollem Wissen:
 $$g(\hat\sigma) = \frac{\bar C_{\text{niedrig}} - \bar C_{\hat\sigma}}{\bar C_{\text{niedrig}} - \bar C_0}.$$
+Das Dach auf $\hat\sigma$ bedeutet hier nicht „geschätzt“ (anders als bei $\hat r_i$): $\hat\sigma$ ist der betrachtete Wert von $\sigma$.
 $g = 1$: Die Schätzung ist so gut wie volles Wissen; $g = 0$: so gut wie der niedrigste Stapel; $g < 0$: schlechter.
 
 **Literatur.** Einlagern unter unsicherer Abfahrt ist ein eigener Strang der Container-Stapelung (zum Beispiel „Stacking under uncertainty“, TU Delft; datengetriebene Online-Strategien); diese Quellen sind aus Suchtreffern bekannt und **nicht gelesen**. Die hier genannten Zahlen sind eigene Messungen an Zufallsbuchten.

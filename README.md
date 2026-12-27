@@ -79,7 +79,7 @@ In allen 3 200 Paaren (2 Zellen · 200 Buchten · 8 Schätzfehler-Stufen) gilt U
 
 ## Ehrliche Grenzen
 
-- **Gauß-Rauschen auf dem Rang,** unabhängig je Container und gleich groß; echte Schätzfehler sind oft systematisch (zu früh oder zu spät) und hängen an Gruppen. Die Messung gilt für dieses Rauschen.
+- **Gauß-Rauschen auf dem Rang,** unabhängig je Container und gleich groß; echte Schätzfehler können systematisch sein und an Gruppen hängen. Eine für alle gleiche Verschiebung (alle zu früh oder alle zu spät) ändert bei dieser Einlege-Regel nichts, weil sie nur Schätzwerte untereinander vergleicht; Verschiebungen, die nur Gruppen treffen, sind nicht gemessen. Die Messung gilt für dieses Rauschen.
 - **Alle Ankünfte vor allen Abrufen.** Laufende Ankünfte und Abholungen im Wechsel (Fall-Demo Stapelplanung) sind nicht abgebildet; der Kipppunkt hier (σ ≈ 3) ist **nicht** der der Fall-Demo (andere Familie, anderes Maß, kein Vergleich).
 - **Abruf nach der Regel „engste Passung“;** das exakte Optimum nur in den zwei kleinen Zellen (dort liegt es höchstens 0,1 darunter).
 - **Untergrenze nur bis 10 Container:** Die Aufzählung der Zustände wächst schnell.
